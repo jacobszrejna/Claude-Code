@@ -1,0 +1,85 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --gold: #C9A84C;
+  --gold-light: #E8C96A;
+  --gold-dim: #7A6230;
+  --black: #0A0A0A;
+  --black-mid: #141414;
+  --black-card: #181818;
+  --white: #F8F6F0;
+  --white-dim: #C8C4B8;
+  --border: rgba(201,168,76,0.18);
+  --border-bright: rgba(201,168,76,0.45);
+  --green: #6DBF8A;
+  --blue: #6BAADF;
+  --red: #DF6B6B;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  background-color: var(--black);
+  color: var(--white);
+  font-family: 'Inter', sans-serif;
+  min-height: 100vh;
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-[#C9A84C] text-[#0A0A0A] font-cinzel font-semibold text-sm tracking-wider uppercase px-6 py-3 transition-all duration-200 hover:bg-[#E8C96A] cursor-pointer;
+  }
+
+  .btn-outline {
+    @apply border border-[rgba(201,168,76,0.45)] text-[#C9A84C] font-cinzel font-semibold text-sm tracking-wider uppercase px-6 py-3 transition-all duration-200 hover:bg-[#C9A84C] hover:text-[#0A0A0A] cursor-pointer;
+  }
+
+  .card {
+    @apply bg-[#181818] border border-[rgba(201,168,76,0.18)] p-6;
+  }
+
+  .input-field {
+    @apply w-full bg-[#141414] border border-[rgba(201,168,76,0.18)] text-[#F8F6F0] placeholder-[#C8C4B8] px-4 py-3 text-sm font-inter focus:outline-none focus:border-[rgba(201,168,76,0.45)] transition-colors;
+  }
+
+  .sidebar-link {
+    @apply flex items-center gap-3 px-4 py-3 text-[#C8C4B8] text-sm font-inter transition-colors hover:text-[#C9A84C] hover:bg-[rgba(201,168,76,0.05)] cursor-pointer;
+  }
+
+  .sidebar-link-active {
+    @apply flex items-center gap-3 px-4 py-3 text-[#C9A84C] bg-[rgba(201,168,76,0.08)] border-l-2 border-[#C9A84C] text-sm font-inter cursor-pointer;
+  }
+
+  .section-title {
+    @apply font-cinzel text-xs tracking-widest uppercase text-[#C8C4B8];
+  }
+
+  .gold-divider {
+    @apply border-t border-[rgba(201,168,76,0.18)];
+  }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--black-mid);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--gold-dim);
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gold);
+}
